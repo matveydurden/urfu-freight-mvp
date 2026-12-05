@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1a2b" />
+  <title>Документы рейсов (ЭДО) — РейсКонтроль</title>
+  <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/ui/base.css" />
+  <link rel="stylesheet" href="/edo/edo.css" />
+</head>
+<body>
+  <header data-rk-shell class="rk-top"></header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="kicker">Модуль 4 · Единое окно ЭДО</p>
+        <h1>Документы рейса и пакет 115-ФЗ</h1>
+        <p>Договор-заявка, ЭТрН с титулами Т1–Т4 через оператора ИС ЭПД, УПД с НДС по данным KYC, счёт, отчёт агента и фото весовой — в одной карточке. SHA-256 каждого документа уходит в реестр DLT, пакет для банка собирается одной кнопкой.</p>
+      </div>
+    </div>
+    <div class="edo-layout">
+      <aside class="card">
+        <h3>Рейсы</h3>
+        <form class="edo-pick" id="pick" autocomplete="off">
+          <label class="field"><span>ID или номер рейса</span><input name="order" id="orderInput" class="mono" spellcheck="false" placeholder="UUID рейса" /></label>
+          <button class="btn btn-ink" type="submit">Открыть</button>
+        </form>
+        <div class="edo-orders" id="orders"><p class="muted small">Загрузка…</p></div>
+      </aside>
+      <section class="card" id="panel"><div class="empty">Выберите рейс слева — откроется карточка документов.</div></section>
+    </div>
+  </main>
+  <script type="module" src="/ui/shell.js"></script>
+  <script type="module">
+    import { api, esc, toast, me } from '/ui/api.js';
+    import { renderEdo } from '/edo/edo-ui.mjs';
+
+    const panel = document.getElementById('panel');
+    const list = document.getElementById('orders');
+    const STATUS = { created: 'Создана', reserved: 'Резерв денег', assigned: 'Водитель назначен', loading: 'На погрузке', in_transit: 'В пути', unloaded: 'Выгружен', paid: 'Оплачено', dispute: 'Спор', cancelled: 'Отменена' };
+    let current = new URLSearchParams(location.search).get('order') || '';
+
+    function open(id) {
+      if (!id) return;
+      current = id;
+      history.replaceState(null, '', `?order=${encodeURIComponent(id)}`);
+      list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === id)));
+      renderEdo(panel, { orderId: id, api, toast, onChange: loadOrders });
+    }
+
+    async function loadOrders() {
+      const user = await me();
+      if (!user) return;
+      if (user.role === 'observer') {
+        list.innerHTML = '<p class="muted small">Наблюдателю список рейсов не показывается: введите order_id — будут видны только хэши документов.</p>';
+        return;
+      }
+      try {
+        const { orders } = await api('GET', '/api/orders');
+        list.innerHTML = orders.length ? orders.map((o) => `<button type="button" data-id="${esc(o.id)}" aria-current="${o.id === current}"><span><b class="mono">${esc(o.number || '')}</b><br>${esc(o.fromCity || o.from_city || '')} → ${esc(o.toCity || o.to_city || '')}</span><small>${esc(STATUS[o.status] || o.status)}</small></button>`).join('') : '<p class="muted small">Рейсов пока нет.</p>';
+        list.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => open(b.dataset.id)));
+        if (!current && orders[0]) open(orders[0].id);
+      } catch (e) { list.innerHTML = `<p class="notice bad small">${esc(e.message)}</p>`; }
+    }
+
+    document.getElementById('pick').addEventListener('submit', (ev) => { ev.preventDefault(); open(document.getElementById('orderInput').value.trim()); });
+    window.addEventListener('rk:user', () => { loadOrders(); if (current) open(current); }, { once: true });
+  </script>
+</body>
+</html>

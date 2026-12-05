@@ -1,0 +1,1 @@
+READY 2026-12-05T18:28:27+01:00. API ядра: docs/CORE_API.md. Тесты: node --test tests/<имя>/*.test.mjs. Порт v1: 3106.

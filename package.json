@@ -1,11 +1,22 @@
 {
-  "name": "urfu-freight-mvp",
+  "name": "reyskontrol-mvp-v1",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Веб-MVP для защиты проекта УрФУ «Создание блокчейн-агрегатора грузоперевозок» (заявка № 7684, Startup Guide)",
+  "description": "MVP «РейсКонтроль» v1 по ТЗ: онбординг/KYC, вилка цены, PWA водителя, ЭДО и 115-ФЗ, номинальный счёт, DLT",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "dev": "node --watch server.mjs",
+    "test": "node --test --test-concurrency=4 \"tests/**/*.test.mjs\"",
+    "test:core": "node --test tests/core/*.test.mjs",
+    "acceptance": "node scripts/acceptance.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "backup": "bash scripts/backup.sh"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

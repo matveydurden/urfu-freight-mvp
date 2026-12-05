@@ -1,115 +1,87 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>РейсКонтроль — MVP грузоперевозок (УрФУ № 7684)</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1a2b" />
+  <title>РейсКонтроль — рейс металла по УрФО за 5 минут</title>
+  <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/ui/base.css" />
+  <link rel="stylesheet" href="/show/show.css" />
+  <link rel="stylesheet" href="/show/show-v1.css" />
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="brand-title">
-          <span class="brand-mark" aria-hidden="true">РК</span>
-          <div>
-            <div class="brand-name">РейсКонтроль</div>
-            <div class="brand-sub">УрФУ Startup Guide · заявка № 7684</div>
-          </div>
-        </div>
-        <span class="demo-pill" title="Все организации, люди и документы вымышлены">Режим демонстрации</span>
-      </div>
-
-      <div class="role-switcher" role="tablist" aria-label="Переключатель деморолей" id="roleSwitcher"></div>
-
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn" title="Вернуть демонстрационный рейс Р-2026-041 в исходное состояние (ручные рейсы сохранятся)">
-          Сбросить демо-рейс
-        </button>
-      </div>
+<body class="mode-show">
+  <header class="rk-top">
+    <div class="rk-top-in">
+      <a class="rk-brand" href="/"><span class="rk-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="9" height="9" rx="2"/><rect x="20" y="9" width="9" height="9" rx="2"/><path d="M12 13.5h8"/><circle cx="8" cy="25" r="2.6"/><circle cx="24" cy="25" r="2.6"/></svg></span><span><b>РейсКонтроль</b><small>MVP v1 · УрФО</small></span></a>
+      <nav class="rk-nav mode-nav" aria-label="Режим">
+        <a href="/" aria-current="page">Показ</a>
+        <a href="/app/">Кабинет</a>
+        <a href="/driver/">Водитель (PWA)</a>
+        <a href="/dlt/">Реестр DLT</a>
+        <a href="/dlt/verify.html">Проверить документ</a>
+        <a href="/onboarding/index.html">Регистрация перевозчика 0 ₽</a>
+      </nav>
     </div>
-    <div class="role-context-bar" id="roleContextBar"></div>
   </header>
 
-  <div id="toastArea" class="toast-area" aria-live="polite"></div>
-
-  <main class="workspace" id="workspace">
-    <aside class="trip-list-pane" id="tripListPane">
-      <div class="pane-header">
-        <div>
-          <h1 class="pane-title">Рейсы</h1>
-          <p class="pane-subtitle" id="tripListSubtitle">Загрузка…</p>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="openCreateModalBtn">+ Новый рейс</button>
+  <section class="stage" id="stage" aria-live="polite">
+    <div class="st-intro" id="stIntro">
+      <div class="st-intro-in">
+        <p class="st-kicker">Екатеринбург → Челябинск · 20 т арматуры · шаланда 13,6 м</p>
+        <h1 class="st-h1">Заявка — за 5 минут.<br>Деньги — после выгрузки.<br>Документы — одной кнопкой.</h1>
+        <p class="st-lead">Металлобаза получает вилку цены и проверенного водителя, деньги ждут на номинальном счёте, водитель фиксирует погрузку даже без связи, ЭТрН и УПД подписываются в карточке, а хэш сделки видит банк-наблюдатель.</p>
+        <div class="st-start-row"><button type="button" class="st-go" id="stStart">Показать рейс <kbd>→</kbd></button><button type="button" class="st-ghost" id="stStartAuto">▶ Автопоказ</button></div>
+        <p class="st-note" id="stNote">14 шагов, около 3 минут. Каждый шаг — настоящий запрос к API: четыре стороны на одном экране, сервер проверяет права каждой. Ваш рейс — отдельная копия-песочница, другие зрители её не видят.</p>
       </div>
-      <div class="trip-list" id="tripList"></div>
-    </aside>
-
-    <section class="trip-detail-pane" id="tripDetailPane">
-      <div class="empty-state" id="emptyDetailState">
-        Выберите рейс из списка слева, чтобы открыть карточку согласования и документов.
+      <div class="st-intro-art" aria-hidden="true">
+        <div class="ia-cards">
+          <div class="ia-card c1"><small>вилка цены</small><b>17 400 – 22 400 ₽</b><span>маршрут 213 км · от 12 м</span></div>
+          <div class="ia-card c2"><small>номинальный счёт</small><b>резерв 100%</b><span>ст. 860.1 ГК РФ</span></div>
+          <div class="ia-card c3"><small>ЭТрН · УПД</small><b>Т1 Т2 Т3 Т4 ✓</b><span>подписано УКЭП</span></div>
+          <div class="ia-card c4"><small>DLT</small><b>sha256 · 9f2c…e41a</b><span>PaymentAuthorized</span></div>
+        </div>
       </div>
-      <div id="tripDetailContent" class="hidden"></div>
-    </section>
-  </main>
-
-  <footer class="footer-note">
-    Демонстрационный прототип (локальное хранение). Все организации, имена, контакты и документы вымышлены.
-    Монетизация в концепции — подписка грузоотправителя 3 000 ₽/мес, перевозчик работает бесплатно (биллинг вне рамок демо).
-  </footer>
-
-  <!-- Create Trip Modal -->
-  <div class="modal-backdrop hidden" id="createTripModal" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="createModalTitle">Новый рейс</h2>
-        <button type="button" class="icon-btn" id="closeCreateModalBtn" aria-label="Закрыть">✕</button>
-      </div>
-      <form id="createTripForm" class="form-stack">
-        <div class="form-grid-2">
-          <label class="field">
-            <span>Откуда</span>
-            <input type="text" name="origin" required placeholder="Екатеринбург" value="Екатеринбург" />
-          </label>
-          <label class="field">
-            <span>Куда</span>
-            <input type="text" name="destination" required placeholder="Тюмень" />
-          </label>
-        </div>
-        <label class="field">
-          <span>Груз и масса</span>
-          <input type="text" name="cargo" required placeholder="Например: Станочная оснастка, 1,5 т" />
-        </label>
-        <div class="form-grid-3">
-          <label class="field">
-            <span>Дата погрузки</span>
-            <input type="date" name="loadingDate" required value="2026-11-27" />
-          </label>
-          <label class="field">
-            <span>Время погрузки</span>
-            <input type="time" name="loadingTime" required value="11:00" />
-          </label>
-          <label class="field">
-            <span>Ставка, ₽</span>
-            <input type="number" name="rateRub" required min="1000" step="500" placeholder="38000" />
-          </label>
-        </div>
-        <label class="field">
-          <span>Перевозчик</span>
-          <select name="carrierId" id="createCarrierSelect" required></select>
-        </label>
-        <label class="field">
-          <span>Получатель (необязательно)</span>
-          <input type="text" name="receiverName" placeholder="Например: ООО «СибСнаб»" />
-        </label>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelCreateModalBtn">Отмена</button>
-          <button type="submit" class="btn btn-primary">Создать рейс и пригласить</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <script type="module" src="/app.js"></script>
+    <div class="st-run hidden" id="stRun">
+      <div class="st-route">
+        <div class="rt-city a"><small>погрузка</small><b id="rtFrom">Екатеринбург</b><span class="rt-time" id="rtTime">—</span></div>
+        <div class="rt-road">
+          <svg class="rt-line" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 20 H1000"/></svg>
+          <div class="rt-done" id="rtDone"></div>
+          <div class="rt-truck" id="rtTruck"><svg viewBox="0 0 64 40"><path d="M2 6h34v24H2z"/><path d="M36 14h14l10 9v7H36z"/><circle cx="14" cy="32" r="5"/><circle cx="48" cy="32" r="5"/></svg></div>
+        </div>
+        <div class="rt-city b"><small>выгрузка</small><b id="rtTo">Челябинск</b><span class="rt-time" id="rtArr">—</span></div>
+      </div>
+
+      <div class="st-why">
+        <p class="why-txt" id="whyTxt"></p>
+        <div class="why-side">
+          <div class="timer" id="timer" title="Время от начала заявки до выбора водителя (критерий: ≤ 5 минут)"><small>заявка + водитель</small><b id="timerVal">0:00</b><span>цель ≤ 5:00</span></div>
+        </div>
+      </div>
+
+      <div class="st-panels" id="stPanels"></div>
+
+      <div class="st-chain-wrap">
+        <div class="st-chain-head"><b>Реестр DLT</b><span>в реестр уходят только order_id, SHA-256 документов, время, простой, сумма и статус — без персональных данных</span></div>
+        <div class="st-chain" id="stChain"></div>
+      </div>
+
+      <div class="st-controls">
+        <div class="st-steps" id="stSteps"></div>
+        <div class="st-btns">
+          <button type="button" class="st-ghost" id="stAuto" aria-pressed="false">▶ Авто</button>
+          <button type="button" class="st-ghost" id="stRestart">Заново</button>
+          <button type="button" class="st-next" id="stNext">Дальше <kbd>→</kbd></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toastArea" class="toast-area" aria-live="polite"></div>
+  <script type="module" src="/show/show.js"></script>
 </body>
 </html>

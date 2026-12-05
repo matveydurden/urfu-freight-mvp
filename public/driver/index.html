@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>РейсКонтроль — водитель</title>
+  <meta name="description" content="Рейсы водителя: статусы, фото погрузки и весов, GPS. Работает без сети.">
+  <meta name="theme-color" content="#0f1a2b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="РК Водитель">
+  <link rel="manifest" href="/driver/manifest.json">
+  <link rel="icon" href="/driver/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/driver/icons/icon-192.png">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/driver/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top"><div class="brand"><span class="brand-mark"></span><div><b>РейсКонтроль</b><small>водитель</small></div></div></header>
+    <main><p class="muted">Загрузка…</p></main>
+  </div>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden aria-hidden="true">
+  <noscript>Для работы приложения водителя включите JavaScript.</noscript>
+  <script type="module" src="/driver/app.js"></script>
+</body>
+</html>

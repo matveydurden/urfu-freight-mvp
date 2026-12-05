@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1a2b" />
+  <title>Импорт и модерация — РейсКонтроль</title>
+  <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/ui/base.css" />
+  <link rel="stylesheet" href="/onboarding/onboarding.css" />
+</head>
+<body>
+  <header data-rk-shell class="rk-top"></header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="kicker">Модуль 1 · админ</p>
+        <h1>Импорт базы и модерация профилей</h1>
+        <p>Импорт выгрузки реестра (ОКВЭД 49.41) или тёплой базы создаёт карточки «приглашён» и одноразовые invite-ссылки. В каталог перевозчик попадает только после регистрации по ссылке, opt-in согласия 152-ФЗ, автопроверки ИНН, фото СТС и вашего одобрения.</p>
+      </div>
+    </div>
+    <div class="adm-grid">
+      <div class="grid">
+        <section class="card" id="importCard">
+          <div class="card-head"><h2>Импорт CSV</h2><a class="btn btn-ghost btn-sm" id="sample" download="reestr-49.41-primer.csv">Пример файла</a></div>
+          <form class="form" id="imp">
+            <div class="seg" role="group" aria-label="Источник">
+              <button type="button" data-src="registry" aria-pressed="true">Реестр ОКВЭД 49.41</button>
+              <button type="button" data-src="warm" aria-pressed="false">Тёплая база</button>
+            </div>
+            <div class="drop" id="drop">Перетащите .csv сюда или <label class="btn btn-ghost btn-sm file-btn">выберите файл<input type="file" accept=".csv,text/csv" id="file" /></label>
+              <div class="small muted" style="margin-top:6px">Колонки: ИНН, Наименование, ОКВЭД, Телефон, Email, Регион, Город, Контакт. Разделитель ; или ,</div></div>
+            <label class="field"><span>…или вставьте содержимое</span><textarea class="csv" name="csv" rows="5" placeholder="ИНН;Наименование;ОКВЭД;Телефон;Регион"></textarea></label>
+            <button class="btn btn-ink" type="submit">Импортировать</button>
+          </form>
+          <div id="impResult"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Профили</h2><input class="inp" id="q" placeholder="Поиск: название или ИНН" style="max-width:260px" /></div>
+          <div class="seg" role="group" aria-label="Фильтр" id="tabs"></div>
+          <div class="table-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Организация</th><th>Регион</th><th>KYC</th><th>Согласие</th><th>СТС</th><th>Статус</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="muted">Загрузка…</td></tr></tbody></table></div>
+        </section>
+      </div>
+      <section class="card sticky" id="detail"><div class="empty">Выберите профиль в списке</div></section>
+    </div>
+  </main>
+  <script type="module" src="/ui/shell.js"></script>
+  <script type="module" src="/onboarding/admin.js"></script>
+</body>
+</html>

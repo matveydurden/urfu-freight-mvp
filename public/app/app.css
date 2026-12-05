@@ -1,0 +1,46 @@
+/* Кабинет ядра */
+.login { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(16px, 3vw, 40px); align-items: start; padding-top: clamp(4px, 2vw, 24px); }
+.login-intro h1 { font-size: clamp(28px, 3.6vw, 48px); line-height: 1.02; letter-spacing: -.035em; max-width: 14em; }
+.login-intro > p.muted { font-size: 16px; max-width: 44em; }
+.role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.role-card { display: flex; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: var(--r); background: #fff; border: 1.5px solid var(--line); cursor: pointer; font: inherit; color: var(--ink); transition: border-color .2s, transform .15s, box-shadow .2s; min-width: 0; }
+.role-card:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: var(--sh); }
+.role-card .rk-ava { width: 42px; height: 42px; font-size: 17px; flex: none; }
+.role-card span:last-child { min-width: 0; }
+.role-card small { display: block; font: 600 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--signal-ink); }
+.role-card b { display: block; font: 700 15.5px/1.2 var(--f); margin: 3px 0 2px; }
+.role-card em { display: block; font-style: normal; font-size: 13px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.login-phone { position: sticky; top: calc(var(--top-h) + 16px); }
+@media (max-width: 900px) { .login { grid-template-columns: minmax(0, 1fr); } .login-phone { position: static; } }
+@media (max-width: 520px) { .role-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.order-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.order-card { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s, transform .15s; min-width: 0; }
+.order-card:hover { border-color: var(--ink); box-shadow: var(--sh); transform: translateY(-1px); }
+.oc-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.oc-route { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 20px; letter-spacing: -.02em; }
+.oc-route b { font-weight: 800; }
+.oc-arrow { color: var(--signal); font-weight: 800; }
+.oc-meta { font-size: 13.5px; color: var(--ink-2); min-height: 1.2em; }
+.oc-bottom { display: flex; justify-content: space-between; align-items: baseline; font: 750 17px/1 var(--f); border-top: 1px dashed var(--line); padding-top: 10px; }
+
+.order-head .oh-route { font-size: clamp(26px, 3.4vw, 40px); margin: 0 0 4px; }
+.oh-route span { color: var(--signal); }
+.order-head .steps { margin-top: 6px; }
+.order-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; margin-top: 16px; align-items: start; }
+.order-main { display: grid; gap: 16px; min-width: 0; }
+.order-main .card + .card { margin-top: 0; }
+.order-side { display: grid; gap: 16px; min-width: 0; }
+.order-side .card + .card { margin-top: 0; }
+@media (max-width: 1080px) { .order-grid { grid-template-columns: minmax(0, 1fr); } }
+.kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 14px; }
+.kv dt { font: 600 11.5px/1.6 var(--mono); color: var(--mute); text-transform: uppercase; }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hist li { display: grid; gap: 2px; padding-left: 14px; border-left: 3px solid var(--line); }
+.hist li:last-child { border-left-color: var(--signal); }
+.hist em { font-style: normal; font-size: 13px; color: var(--ink-2); }
+.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.docs li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; align-items: center; }
+
+.panel.bare { background: transparent; border: 0; padding: 0; box-shadow: none; }

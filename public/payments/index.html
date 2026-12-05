@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оплаты рейсов — РейсКонтроль</title>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui/base.css">
+  <link rel="stylesheet" href="/payments/payments.css">
+</head>
+<body>
+  <header data-rk-shell></header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="kicker">Номинальный счёт · безопасная сделка</p>
+        <h1>Оплаты рейсов</h1>
+        <p>Резерв 100% фрахта до выезда, итог рейса (фрахт + простой − штраф), расщепление перевозчику и платформе после выгрузки. Деньги лежат на номинальном счёте банка, а не у платформы.</p>
+      </div>
+      <a class="btn btn-ink hidden" id="toAdmin" href="/payments/admin.html">Консоль арбитра</a>
+    </div>
+    <section class="grid-4" id="totals" aria-label="Итоги"></section>
+    <section class="pm-card-list" id="list" style="margin-top:16px"><p class="muted">Загрузка…</p></section>
+  </main>
+  <script type="module" src="/ui/shell.js"></script>
+  <script type="module" src="/payments/cabinet.js"></script>
+</body>
+</html>

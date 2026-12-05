@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Платежи и fallback — РейсКонтроль</title>
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/ui/base.css">
+  <link rel="stylesheet" href="/payments/payments.css">
+</head>
+<body>
+  <header data-rk-shell></header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="kicker">Номинальный счёт · ст. 860.1 ГК РФ</p>
+        <h1>Платежи, споры и fallback</h1>
+        <p>Консоль арбитра: состояние API банка и SLA-таймер сбоя, рубильник ручного режима, разбор споров, журнал платежей, аудит и сверка с выпиской.</p>
+      </div>
+      <div class="btn-row">
+        <span id="bankLamp" class="pm-lamp">Банк…</span>
+        <button class="btn btn-ghost btn-sm" id="btnTick" type="button">Проверить сейчас</button>
+      </div>
+    </div>
+
+    <div id="denied" class="notice bad hidden">Страница доступна только админу / арбитру.</div>
+
+    <section class="grid-4" id="stats" aria-label="Сводка"></section>
+
+    <div class="grid-2" style="margin-top:16px">
+      <section class="card" id="bankCard" aria-labelledby="hBank">
+        <div class="card-head"><h2 id="hBank">Банк и рубильник</h2><span class="chip mono" id="bankMode"></span></div>
+        <div id="bankBody"><p class="muted">Загрузка…</p></div>
+      </section>
+      <section class="card" aria-labelledby="hDisp">
+        <div class="card-head"><h2 id="hDisp">Рейсы в споре</h2><span class="chip bad" id="dispCount">0</span></div>
+        <div id="disputes"><p class="muted">Загрузка…</p></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px" id="manualCard" aria-labelledby="hManual">
+      <div class="card-head"><h2 id="hManual">Ручное закрытие рейсов</h2><span class="chip" id="manualHint">только при включённом fallback</span></div>
+      <div id="manual"></div>
+    </section>
+
+    <section class="card" style="margin-top:16px" aria-labelledby="hLedger">
+      <div class="card-head">
+        <h2 id="hLedger">Журнал платежей</h2>
+        <div class="seg" id="filter" role="group" aria-label="Фильтр">
+          <button type="button" data-f="" aria-pressed="true">Все</button>
+          <button type="button" data-f="reserved,awaiting_acceptance,accepted">В работе</button>
+          <button type="button" data-f="disputed">Споры</button>
+          <button type="button" data-f="settled,settled_manual">Оплачено</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" style="width:100%">
+          <thead><tr><th>Рейс</th><th>Статус</th><th class="num">Фрахт</th><th class="num pm-hide-sm">Итог</th><th class="num pm-hide-sm">Комиссия</th><th class="num pm-hide-sm">На счёте</th><th class="pm-hide-sm">Обновлён</th></tr></thead>
+          <tbody id="ledger"><tr><td colspan="7" class="muted">Загрузка…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid-2" style="margin-top:16px">
+      <section class="card" aria-labelledby="hRecon">
+        <div class="card-head"><h2 id="hRecon">Сверка с банком</h2><button class="btn btn-ink btn-sm" id="btnRecon" type="button">Сверить сейчас</button></div>
+        <div id="recon"><p class="muted">Сверка ледгера с выпиской номинального счёта, баланс ног по рейсам, расхождения с DLT, целостность аудита.</p></div>
+      </section>
+      <section class="card" aria-labelledby="hAudit">
+        <div class="card-head"><h2 id="hAudit">Аудит-журнал</h2><span class="chip mono" id="chain">цепочка…</span></div>
+        <div id="audit" class="pm-audit"></div>
+      </section>
+    </div>
+  </main>
+  <p class="footer-note">Банк: мок номинального счёта, если не задан токен Т-Банка/Точки (см. docs/EXTERNAL.md). Все суммы — вымышленные демо-данные.</p>
+  <script type="module" src="/ui/shell.js"></script>
+  <script type="module" src="/payments/admin.js"></script>
+</body>
+</html>

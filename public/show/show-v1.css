@@ -1,0 +1,80 @@
+/* «Показ» v1: дополнения к show.css (общая шапка base.css, карточки заставки, таймер, панели банка/реестра) */
+:root { --red: #e23b3b; }
+.stage { height: calc(100vh - var(--top-h)); min-height: 660px; }
+.mode-nav { justify-content: flex-end; }
+
+.ia-cards { position: relative; height: 440px; }
+.ia-card { position: absolute; width: 270px; padding: 18px 20px; border-radius: 20px; background: #fff; box-shadow: 0 14px 36px rgba(15, 26, 43, .12); animation: float 7s ease-in-out infinite; }
+.ia-card small { display: block; font: 600 12px/1 var(--mono); color: var(--signal); text-transform: uppercase; letter-spacing: .04em; }
+.ia-card b { display: block; font: 800 24px/1.1 var(--f); letter-spacing: -.02em; margin: 10px 0 6px; }
+.ia-card span { font-size: 13.5px; color: var(--mute); }
+.ia-card.c1 { left: 0; top: 0; }
+.ia-card.c2 { right: 0; top: 80px; background: var(--ink); color: #fff; animation-delay: -1.5s; }
+.ia-card.c2 span { color: rgba(255, 255, 255, .6); }
+.ia-card.c3 { left: 30px; top: 220px; animation-delay: -3s; }
+.ia-card.c3 b { color: #0f8f57; }
+.ia-card.c4 { right: 10px; top: 310px; animation-delay: -4.5s; border: 2px solid #7a4be0; }
+.ia-card.c4 b { font: 700 18px/1.2 var(--mono); }
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+.why-side { display: flex; gap: 10px; align-items: center; }
+.timer { padding: 10px 16px; border-radius: 16px; background: #fff; border: 2px solid var(--line); min-width: 150px; transition: border-color .4s, background .4s; }
+.timer small { display: block; font: 600 11px/1 var(--mono); color: var(--mute); text-transform: uppercase; }
+.timer b { display: block; font: 800 30px/1.05 var(--mono); letter-spacing: -.02em; margin: 4px 0 2px; }
+.timer span { font-size: 12px; color: var(--mute); }
+.timer.run { border-color: var(--signal); }
+.timer.ok { border-color: #12a150; background: #f0faf4; }
+.timer.ok b { color: #0f8f57; }
+
+.pn dd .ok { color: #0f8f57; font-weight: 700; }
+.pn dd .bad { color: var(--red); font-weight: 700; }
+.pn dd code { font: 600 12px/1.3 var(--mono); color: var(--ink-2); word-break: break-all; }
+.pn-off { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--mono); padding: 4px 8px; border-radius: 999px; background: var(--red); color: #fff; }
+.pn-on { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--mono); padding: 4px 8px; border-radius: 999px; background: #12a150; color: #fff; }
+.blk .bt { white-space: nowrap; }
+.blk.r-observer b::after, .blk.endorsed b::after { content: ' ✓'; color: #7a4be0; }
+
+.st-final .sf-card .sf-note { font-size: 14px; color: var(--mute); margin: -14px 0 24px; }
+
+@media (max-width: 1100px) {
+  .stage { height: auto; }
+  .why-side { justify-content: flex-start; }
+  .mode-nav { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .st-intro { padding: 28px 16px; }
+  .st-h1 { font-size: 38px; }
+  .st-lead { font-size: 16px; }
+  .st-start-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .st-go, .st-ghost { height: 52px; }
+  .st-run { padding: 10px 12px 0; }
+  .st-route { grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 12px 14px; }
+  .st-route .rt-road { grid-column: 1 / -1; grid-row: 2; height: 34px; }
+  .rt-city b { font-size: 20px; }
+  .st-panels { grid-template-columns: minmax(0, 1fr); }
+  .why-txt { font-size: 18px; }
+  .timer b { font-size: 24px; }
+  .blk { width: 140px; }
+  .st-btns { gap: 6px; }
+  .st-btns .st-ghost { padding: 0 12px; font-size: 14px; }
+}
+
+/* ноутбуки 1366–1440 × 768–980: пять строк панели помещаются без обрезки */
+@media (min-width: 1101px) and (max-height: 980px) {
+  .st-run { gap: 8px; padding-top: 10px; }
+  .st-route { padding-top: 8px; padding-bottom: 8px; }
+  .rt-city b { font-size: clamp(22px, 2vw, 28px); }
+  .why-txt { font-size: clamp(17px, 1.45vw, 23px); }
+  .timer { padding: 6px 12px; }
+  .timer b { font-size: 24px; }
+  .pn header { padding: 9px 12px; }
+  .pn .av { width: 32px; height: 32px; font-size: 14px; }
+  .pn dl > div { padding: 4px 0; grid-template-columns: 78px minmax(0, 1fr); }
+  .pn dd { font-size: 14px; line-height: 1.25; }
+  .pn dd small { font-size: 11.5px; }
+  .pn footer { padding: 6px 12px 10px; }
+  .pn-btn, .pn-wait { height: 40px; }
+  .st-chain-wrap { padding: 8px 14px 10px; }
+  .blk { padding: 6px 10px; }
+  .st-go, .st-next, .st-ghost { height: 52px; }
+}

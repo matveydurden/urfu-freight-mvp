@@ -1,0 +1,20 @@
+{
+  "name": "РейсКонтроль — водитель",
+  "short_name": "РК Водитель",
+  "description": "Рейсы, статусы, фото погрузки и весов, GPS — работает без сети, доотправляет при появлении связи.",
+  "id": "/driver/",
+  "start_url": "/driver/index.html",
+  "scope": "/driver/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ru",
+  "background_color": "#0f1a2b",
+  "theme_color": "#0f1a2b",
+  "categories": ["business", "navigation", "productivity"],
+  "icons": [
+    { "src": "/driver/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/driver/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/driver/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/driver/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1a2b" />
+  <title>Проверка документа — РейсКонтроль</title>
+  <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/ui/base.css" />
+  <link rel="stylesheet" href="/dlt/dlt.css" />
+</head>
+<body>
+  <header data-rk-shell data-public class="rk-top"></header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="kicker">Модуль 6 · проверка документа</p>
+        <h1>Этот документ заякорен в реестре?</h1>
+        <p>Перетащите ЭТрН, УПД или фото весов. SHA-256 считается здесь, в браузере, — сам файл никуда не отправляется. Сервер получает только хэш и отвечает, в каком рейсе и когда он записан и подтвердил ли его узел-наблюдатель.</p>
+      </div>
+      <a class="btn btn-ghost" href="/dlt/">Обозреватель реестра</a>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" />
+          <b>Выберите или перетащите файл</b>
+          <span class="muted small">PDF, XML, JPG — любой формат, любой размер</span>
+        </label>
+        <form class="form" id="hashForm" style="margin-top:16px" autocomplete="off">
+          <label class="field"><span>…или вставьте SHA-256</span>
+            <input class="mono" id="hashInput" placeholder="64 шестнадцатеричных символа" spellcheck="false" maxlength="64" />
+          </label>
+          <button class="btn btn-ink" type="submit">Проверить хэш</button>
+        </form>
+      </section>
+      <section class="card" aria-live="polite">
+        <h2>Результат</h2>
+        <div id="result"><p class="muted">Здесь появится результат проверки.</p></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer-note">В реестре нет персональных данных: только номер рейса (UUID), хэши документов, время, минуты простоя, суммы и статус.</footer>
+  <script type="module" src="/ui/shell.js"></script>
+  <script type="module" src="/dlt/verify.js"></script>
+</body>
+</html>

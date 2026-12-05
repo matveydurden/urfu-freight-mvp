@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1a2b" />
+  <title>Реестр DLT — РейсКонтроль</title>
+  <link rel="preload" href="/fonts/Onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/ui/base.css" />
+  <link rel="stylesheet" href="/dlt/dlt.css" />
+</head>
+<body>
+  <header data-rk-shell class="rk-top"></header>
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="kicker">Модуль 6 · приватный DLT-слой</p>
+        <h1>Реестр рейсов без персональных данных</h1>
+        <p>Каждое событие рейса — блок со ссылкой на предыдущий (SHA-256) и подписью узла платформы. Узел-наблюдатель (банк / страховая) держит свою реплику и сверяет её поблочно. В реестре только номер рейса, хэши документов, время, минуты простоя, суммы и статус.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="/dlt/verify.html">Проверить документ</a>
+        <button class="btn btn-ink" id="btnCheck" type="button">Проверить целостность</button>
+      </div>
+    </div>
+
+    <section class="grid-4 nodes" id="nodes" aria-label="Узлы реестра">
+      <div class="stat"><small>Загрузка…</small><b>—</b></div>
+    </section>
+
+    <section class="card integrity hidden" id="integrity" aria-live="polite"></section>
+
+    <section class="card" aria-labelledby="hSearch">
+      <div class="card-head">
+        <h2 id="hSearch">Рейс в реестре</h2>
+        <span class="muted small">Поиск по order_id (UUID рейса)</span>
+      </div>
+      <form class="search" id="searchForm" autocomplete="off">
+        <input class="inp mono" id="orderInput" name="order" placeholder="например 3f2b8c1e-7a4d-4e9b-9c2a-1d5e6f7a8b9c" spellcheck="false" aria-label="order_id" />
+        <button class="btn btn-primary" type="submit">Найти</button>
+      </form>
+      <div id="orderView"></div>
+    </section>
+
+    <section class="card" aria-labelledby="hChain">
+      <div class="card-head">
+        <h2 id="hChain">Цепочка блоков</h2>
+        <div class="seg" role="group" aria-label="Узел">
+          <button type="button" data-node="platform" aria-pressed="true">Узел платформы</button>
+          <button type="button" data-node="observer" aria-pressed="false">Реплика наблюдателя</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl chain">
+          <thead><tr><th>#</th><th>Время</th><th>Событие</th><th>Рейс</th><th>Данные</th><th>Хэш блока</th><th>Реплика</th></tr></thead>
+          <tbody id="chainBody"><tr><td colspan="7" class="muted">Загрузка…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="btn-row more"><button class="btn btn-ghost btn-sm hidden" id="btnMore" type="button">Показать более ранние</button></div>
+    </section>
+
+    <section class="card flat hidden" id="demo" aria-labelledby="hDemo">
+      <div class="card-head">
+        <h3 id="hDemo">Демо для защиты: подмена данных</h3>
+        <span class="chip warn">только админ · DEMO_MODE</span>
+      </div>
+      <p class="small muted">«Злоумышленник с доступом к БД» правит запись блока на узле платформы. В режиме «с ключом» он ещё и пересчитывает хэши и переподписывает хвост цепочки — тогда цепочка платформы снова сходится, но реплика наблюдателя расходится.</p>
+      <div class="btn-row">
+        <input class="inp mono idx" id="tamperIndex" type="number" min="1" placeholder="# блока" aria-label="Номер блока" />
+        <button class="btn btn-danger btn-sm" data-tamper="raw" type="button">Подменить запись</button>
+        <button class="btn btn-danger btn-sm" data-tamper="resign" type="button">Подменить и переподписать</button>
+        <button class="btn btn-ok btn-sm" id="btnHeal" type="button">Восстановить из реплики</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer-note">Локальный реестр (LocalLedger) — эмуляция двух узлов Hyperledger Fabric: платформа + наблюдатель. Боевой режим — DLT_LEDGER=fabric (см. docs/FABRIC.md). Данные вымышлены.</footer>
+  <script type="module" src="/ui/shell.js"></script>
+  <script type="module" src="/dlt/dlt.js"></script>
+</body>
+</html>

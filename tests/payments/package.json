@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Позволяет запускать `node --test tests/payments/` (Node 22 трактует каталог как модуль): main подключает все *.test.mjs.",
+  "main": "all.mjs"
+}

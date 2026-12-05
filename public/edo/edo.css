@@ -1,0 +1,74 @@
+/* Модуль ЭДО: карточка документов рейса. Поверх /ui/base.css. */
+.edo .edo-head { margin-bottom: 10px; }
+.edo .edo-sub { margin: 4px 0 0; }
+.edo .edo-toolbar { margin-bottom: 12px; }
+.edo .edo-upload { position: relative; }
+.edo .edo-integrity:not(:empty) { margin-bottom: 12px; }
+.edo-list { display: grid; gap: 10px; }
+
+.edo-doc { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.edo-doc.missing { background: var(--surface-2); border-style: dashed; align-items: center; }
+.edo-doc.s-signed { border-color: var(--ok-line); }
+.edo-doc.s-rejected { border-color: var(--bad-line); }
+.edo-ico { width: 46px; height: 46px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 12px/1 var(--mono); letter-spacing: .02em; }
+.edo-doc.missing .edo-ico { background: var(--line); color: var(--ink-2); }
+.edo-doc.s-signed .edo-ico { background: var(--ok); }
+.edo-doc.s-rejected .edo-ico { background: var(--bad); }
+.edo-main { min-width: 0; }
+.edo-main h4 { margin: 0; font: 700 16px/1.2 var(--f); }
+.edo-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.edo-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 280px; }
+.edo-note { margin: 8px 0 0; }
+
+.edo-steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.edo-steps li { position: relative; padding: 9px 10px 8px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
+.edo-steps li b { display: block; font: 700 13px/1.15 var(--mono); }
+.edo-steps li b.edo-role { font: 650 13.5px/1.2 var(--f); }
+.edo-steps li span { display: block; font: 600 12px/1.25 var(--f); color: var(--ink-2); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edo-steps li small { display: block; font: 500 11px/1.2 var(--mono); color: var(--mute); margin-top: 3px; white-space: nowrap; }
+.edo-steps li.done { background: var(--ink); border-color: var(--ink); color: #fff; }
+.edo-steps li.done span { color: rgba(255, 255, 255, .78); }
+.edo-steps li.done small { color: #7ee2b0; }
+.edo-steps li.next { background: var(--signal-soft); border-color: #ffc9b3; box-shadow: inset 0 0 0 1.5px var(--signal); }
+.edo-steps li.next small { color: var(--signal-ink); }
+.edo-steps li.rej { background: var(--bad-soft); border-color: var(--bad-line); }
+
+.edo-more { margin-top: 10px; }
+.edo-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.edo-more summary::-webkit-details-marker { display: none; }
+.edo-more summary::before { content: '▸'; color: var(--mute); font-size: 11px; transition: transform .15s; }
+.edo-more[open] summary::before { transform: rotate(90deg); }
+.edo-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 10px 0 0; font-size: 13px; }
+.edo-dl dt { font: 600 11.5px/1.5 var(--mono); color: var(--mute); text-transform: uppercase; }
+.edo-dl dd { margin: 0; overflow-wrap: anywhere; }
+.edo-receipts { list-style: none; margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: 12.5px; display: grid; gap: 4px; }
+.edo-receipts time { font: 600 11.5px var(--mono); color: var(--mute); margin-right: 6px; }
+.edo-foot { margin: 12px 0 0; }
+.edo-obs .hash { max-width: 520px; }
+
+.edo-dialog { border: 0; border-radius: var(--r-lg); padding: 22px; width: min(460px, calc(100vw - 32px)); box-shadow: var(--sh); }
+.edo-dialog::backdrop { background: rgba(15, 26, 43, .45); }
+.edo-dialog h3 { margin: 0; }
+.edo-dialog-actions { justify-content: flex-end; margin-top: 4px; }
+
+/* страница /edo/ */
+.edo-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.edo-orders { display: grid; gap: 6px; margin-top: 12px; }
+.edo-orders button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: #fff; font: 600 14px/1.25 var(--f); color: var(--ink); cursor: pointer; }
+.edo-orders button[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.edo-orders button small { font: 500 12px var(--mono); color: var(--mute); white-space: nowrap; }
+.edo-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+
+@media (max-width: 980px) {
+  .edo-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .edo-doc { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .edo-ico { width: 38px; height: 38px; border-radius: 10px; font-size: 10.5px; }
+  .edo-acts { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+  .edo-steps { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .edo-steps li span { white-space: normal; }
+  .edo-toolbar .btn { flex: 1 1 auto; }
+  .edo-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .edo-dl dd { margin-bottom: 6px; }
+}
